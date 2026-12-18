@@ -1,8 +1,8 @@
-// === НАСТРОЙКИ TELEGRAM БОТА ===
-// Вставь сюда данные своего бота (как их получить — расскажу следующим шагом)
-const BOT_TOKEN = '9019277920:AAGH7_Yu1yWqCu9uIM-PaBrAVkjTDin68eI';
-const CHAT_ID = '1850881750';
-
+// === НАСТРОЙКИ GOOGLE ФОРМЫ ===
+const GOOGLE_FORM_URL = 'https://google.com';
+const ENTRY_NAME = 'entry.816947390';
+const ENTRY_CITY = 'entry.77763773';
+const ENTRY_LINK = 'entry.695738054';
 
 let allCommunities = [];
 
@@ -79,8 +79,7 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// 4. Отправка формы в Telegram
-// 4. Отправка формы в Telegram
+// 4. Отправка формы в Google Forms
 const form = document.getElementById('addCommunityForm');
 const statusMsg = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
@@ -92,42 +91,28 @@ form.addEventListener('submit', async (e) => {
   const city = document.getElementById('city').value.trim();
   const link = document.getElementById('link').value.trim();
 
-  // Экранируем спецсимволы (<, >, &), чтобы HTML-разметка Telegram не ломалась
-  const safeName = escapeHtml(name);
-  const safeCity = escapeHtml(city);
-  const safeLink = escapeHtml(link);
-  const jsonSnippet = escapeHtml(JSON.stringify({ name, city, link }, null, 2));
-
-  const message = `🔔 <b>Новая заявка на сайт!</b>\n\n<b>Название:</b> ${safeName}\n<b>Город:</b> ${safeCity}\n<b>Ссылка:</b> ${safeLink}\n\n📋 <b>Готовый кусок для JSON:</b>\n<pre>${jsonSnippet}</pre>`;
+  const formData = new FormData();
+  formData.append(ENTRY_NAME, name);
+  formData.append(ENTRY_CITY, city);
+  formData.append(ENTRY_LINK, link);
 
   submitBtn.disabled = true;
   statusMsg.style.color = '#64748b';
   statusMsg.textContent = 'Отправка...';
 
   try {
-    const tgDomain = ['https://', 'api.', 'telegram.', 'org/bot'].join('');
-    const res = await fetch(tgDomain + BOT_TOKEN + '/sendMessage', {
+    await fetch(GOOGLE_FORM_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: message,
-        parse_mode: 'HTML'
-      })
+      mode: 'no-cors',
+      body: formData
     });
 
-    const data = await res.json();
-
-    if (res.ok && data.ok) {
-      statusMsg.style.color = 'green';
-      statusMsg.textContent = 'Спасибо! Заявка отправлена на модерацию.';
-      form.reset();
-    } else {
-      throw new Error(data.description || 'Ошибка Telegram API');
-    }
+    statusMsg.style.color = 'green';
+    statusMsg.textContent = 'Спасибо! Заявка отправлена на модерацию.';
+    form.reset();
   } catch (err) {
     statusMsg.style.color = 'red';
-    statusMsg.textContent = 'Ошибка: ' + err.message;
+    statusMsg.textContent = 'Ошибка при отправке. Попробуйте позже.';
   } finally {
     submitBtn.disabled = false;
   }
