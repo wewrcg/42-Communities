@@ -1,11 +1,14 @@
 :root {
-  --bg: #f4f6f8;
-  --card-bg: #ffffff;
-  --text: #1e293b;
-  --text-muted: #64748b;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --border: #e2e8f0;
+  --bg: #0f172a;          /* Глубокий темно-синий/графитовый фон */
+  --card-bg: #1e293b;     /* Фон карточек, шапки и формы */
+  --input-bg: #0f172a;    /* Фон полей ввода */
+  --text: #f1f5f9;        /* Светлый основной текст */
+  --text-muted: #94a3b8;  /* Приглушенный серый текст */
+  --primary: #3b82f6;     /* Яркий синий акцент */
+  --primary-hover: #2563eb;
+  --badge-bg: rgba(59, 130, 246, 0.15);
+  --badge-text: #60a5fa;
+  --border: #334155;      /* Тонкие рамки */
 }
 
 * {
@@ -59,6 +62,14 @@ body {
   border-radius: 8px;
   font-size: 16px;
   background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.controls input:focus,
+.controls select:focus,
+.form-group input:focus {
+  border-color: var(--primary);
 }
 
 .controls input {
@@ -82,18 +93,18 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: var(--primary);
 }
 
 .city-badge {
   display: inline-block;
-  background: #e0e7ff;
-  color: var(--primary);
+  background: var(--badge-bg);
+  color: var(--badge-text);
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
@@ -151,6 +162,7 @@ body {
   font-weight: 500;
   margin-bottom: 6px;
   font-size: 14px;
+  color: var(--text-muted);
 }
 
 .form-group input {
@@ -159,6 +171,14 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 16px;
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.form-group input::placeholder,
+.controls input::placeholder {
+  color: #64748b;
 }
 
 button[type="submit"] {
@@ -176,6 +196,11 @@ button[type="submit"] {
 
 button[type="submit"]:hover {
   background: var(--primary-hover);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status-msg {
