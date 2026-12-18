@@ -1,7 +1,8 @@
 // === НАСТРОЙКИ TELEGRAM БОТА ===
 // Вставь сюда данные своего бота (как их получить — расскажу следующим шагом)
-const BOT_TOKEN = 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА';
-const CHAT_ID = 'ВСТАВЬ_СЮДА_СВОЙ_CHAT_ID';
+const BOT_TOKEN = '9019277920:AAGH7_Yu1yWqCu9uIM-PaBrAVkjTDin68eI';
+const CHAT_ID = '1850881750';
+
 
 let allCommunities = [];
 
