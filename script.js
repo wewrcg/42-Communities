@@ -73,16 +73,44 @@ function filterData() {
 searchInput.addEventListener('input', filterData);
 cityFilter.addEventListener('change', filterData);
 
-// Защита от вставки вредоносного кода
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
 }
 
+// === УПРАВЛЕНИЕ МОДАЛЬНЫМ ОКНОМ ===
+const modalOverlay = document.getElementById('modalOverlay');
+const openModalBtn = document.getElementById('openModalBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const statusMsg = document.getElementById('formStatus');
+
+function openModal() {
+  statusMsg.textContent = '';
+  modalOverlay.classList.add('active');
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('active');
+}
+
+openModalBtn.addEventListener('click', openModal);
+closeModalBtn.addEventListener('click', closeModal);
+
+// Закрытие по клику на темный фон вокруг окна
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+
+// Закрытие по клавише Esc
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+    closeModal();
+  }
+});
+
 // 4. Отправка формы в Google Forms
 const form = document.getElementById('addCommunityForm');
-const statusMsg = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
 
 form.addEventListener('submit', async (e) => {
@@ -98,7 +126,7 @@ form.addEventListener('submit', async (e) => {
   formData.append(ENTRY_LINK, link);
 
   submitBtn.disabled = true;
-  statusMsg.style.color = '#64748b';
+  statusMsg.style.color = '#94a3b8';
   statusMsg.textContent = 'Отправка...';
 
   try {
@@ -108,11 +136,14 @@ form.addEventListener('submit', async (e) => {
       body: formData
     });
 
-    statusMsg.style.color = 'green';
+    statusMsg.style.color = '#4ade80';
     statusMsg.textContent = 'Спасибо! Заявка отправлена на модерацию.';
     form.reset();
+
+    // Автоматически закрываем окно через 1.5 секунды
+    setTimeout(closeModal, 1500);
   } catch (err) {
-    statusMsg.style.color = 'red';
+    statusMsg.style.color = '#f87171';
     statusMsg.textContent = 'Ошибка при отправке. Попробуйте позже.';
   } finally {
     submitBtn.disabled = false;
