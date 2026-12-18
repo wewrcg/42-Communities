@@ -1,17 +1,22 @@
 [
   {
-    "name": "Сообщество 42 — Москва",
+    "name": "Национальное Агентство Хайпа (НАХ)",
     "city": "Москва",
-    "link": "https://t.me"
+    "link": "https://t.me/nationalagencyofhype"
   },
   {
-    "name": "Сообщество 42 — Санкт-Петербург",
-    "city": "Санкт-Петербург",
-    "link": "https://t.me"
+    "name": "УРОД СКВАД",
+    "city": "Ростов-на-Дону",
+    "link": "https://t.me/YROD_SQUAD"
   },
   {
-    "name": "Сообщество 42 — Казань",
-    "city": "Казань",
-    "link": "https://t.me"
+    "name": "Партия Хайпа (ПХ)",
+    "city": "Челябинск",
+    "link": "https://t.me/PH_Squad"
+  }
+  {
+    "name": "БраК Сквад",
+    "city": "Красноярск",
+    "link": "https://t.me/BraK24"
   }
 ]
