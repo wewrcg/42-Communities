@@ -2,46 +2,60 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Интерактивная карта объекта</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог сообществ 42</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="header">Шапка</header>
-  
-  <main class="container">
-    <h1>Заголовок</h1>
-    
-    <!-- Контейнер с основной картинкой -->
-    <div class="scene">
-      <img src="images/main-image.png" alt="Центральное изображение" class="main-img">
-      <button class="target-object" id="objectBtn" aria-label="Открыть описание"></button>
+  <header class="header">
+    <div class="container">
+      <h1>Сообщества 42 по городам</h1>
+      <p>Единый каталог локальных чатов и комьюнити</p>
     </div>
+  </header>
+
+  <main class="container">
+    <!-- Фильтры -->
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Поиск по названию или городу...">
+      <select id="cityFilter">
+        <option value="all">Все города</option>
+      </select>
+    </section>
+
+    <!-- Список сообществ -->
+    <section id="communitiesList" class="grid">
+      <!-- Карточки подгрузятся сюда из communities.json -->
+    </section>
+
+    <!-- Форма добавления -->
+    <section class="form-section">
+      <h2>Добавить новое сообщество</h2>
+      <p class="form-desc">Заявка придет модератору, и после проверки чат появится в общем списке.</p>
+      
+      <form id="addCommunityForm">
+        <div class="form-group">
+          <label for="name">Название сообщества</label>
+          <input type="text" id="name" required placeholder="Например: 42 Москва — Основной чат">
+        </div>
+
+        <div class="form-group">
+          <label for="city">Город</label>
+          <input type="text" id="city" required placeholder="Например: Москва">
+        </div>
+
+        <div class="form-group">
+          <label for="link">Ссылка на Telegram</label>
+          <input type="url" id="link" required placeholder="https://t.me...">
+        </div>
+
+        <button type="submit" id="submitBtn">Отправить на модерацию</button>
+        <p id="formStatus" class="status-msg"></p>
+      </form>
+    </section>
   </main>
 
-  <!-- ВСТАВЛЯТЬ ВОТ СЮДА (после </main>) -->
-  <section class="new-year-section">
-    <h2>до Нового Года:</h2>
-    <div class="timer" id="countdown">00д 00ч 00м 00с</div>
-  </section>
-
-  <!-- Слой затемнения фона (остается ниже) -->
-  <div class="overlay" id="overlay"></div>
-
-  <!-- Выезжающая вкладка справа -->
-  <aside class="sidebar" id="sidebar">
-    <button class="close-btn" id="closeBtn">✕</button>
-    <div class="sidebar-image">
-      <img src="images/small-obj.png" alt="Маленькое изображение объекта">
-    </div>
-    <div class="sidebar-desc">
-      <h3>Название объекта</h3>
-      <p>Подробное описание объекта, которое появляется при клике.</p>
-    </div>
-  </aside>
-
-  <script src="js/script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-
-
