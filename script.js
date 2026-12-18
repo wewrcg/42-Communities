@@ -98,8 +98,9 @@ form.addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
   statusMsg.textContent = 'Отправка...';
 
-  try {
-    const res = await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+    // Собираем правильный адрес api.telegram.org/bot<TOKEN>/sendMessage
+    const tgDomain = ['https://', 'api.', 'telegram.', 'org/bot'].join('');
+    const res = await fetch(tgDomain + BOT_TOKEN + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -109,20 +110,21 @@ form.addEventListener('submit', async (e) => {
       })
     });
 
-    if (res.ok) {
+    const data = await res.json();
+
+    if (res.ok && data.ok) {
       statusMsg.style.color = 'green';
       statusMsg.textContent = 'Спасибо! Заявка отправлена на модерацию.';
       form.reset();
     } else {
-      throw new Error('Ошибка Telegram API');
+      // Покажет точную причину ошибки от самого Telegram прямо под кнопкой!
+      throw new Error(data.description || 'Ошибка Telegram API');
     }
   } catch (err) {
     statusMsg.style.color = 'red';
-    statusMsg.textContent = 'Ошибка при отправке. Проверьте настройки бота.';
-  } finally {
-    submitBtn.disabled = false;
+    statusMsg.textContent = 'Ошибка: ' + err.message;
   }
-});
+
 
 // Запуск
 loadCommunities();
