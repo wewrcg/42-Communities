@@ -9,9 +9,12 @@
 <body>
 
   <header class="header">
-    <div class="container">
-      <h1>Сообщества 42 по городам</h1>
-      <p>Единый каталог локальных чатов и комьюнити</p>
+    <div class="container header-content">
+      <div>
+        <h1>Сообщества 42 по городам</h1>
+        <p>Единый каталог локальных чатов и комьюнити</p>
+      </div>
+      <button id="openModalBtn" class="btn-add">+ Добавить сообщество</button>
     </div>
   </header>
 
@@ -28,10 +31,15 @@
     <section id="communitiesList" class="grid">
       <!-- Карточки подгрузятся сюда из communities.json -->
     </section>
+  </main>
 
-    <!-- Форма добавления -->
-    <section class="form-section">
-      <h2>Добавить новое сообщество</h2>
+  <!-- Всплывающее окно с формой -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>Добавить новое сообщество</h2>
+        <button id="closeModalBtn" class="close-btn" aria-label="Закрыть">&times;</button>
+      </div>
       <p class="form-desc">Заявка придет модератору, и после проверки чат появится в общем списке.</p>
       
       <form id="addCommunityForm">
@@ -53,8 +61,8 @@
         <button type="submit" id="submitBtn">Отправить на модерацию</button>
         <p id="formStatus" class="status-msg"></p>
       </form>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
