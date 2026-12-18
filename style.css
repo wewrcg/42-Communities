@@ -1,14 +1,14 @@
 :root {
-  --bg: #0f172a;          /* Глубокий темно-синий/графитовый фон */
-  --card-bg: #1e293b;     /* Фон карточек, шапки и формы */
-  --input-bg: #0f172a;    /* Фон полей ввода */
-  --text: #f1f5f9;        /* Светлый основной текст */
-  --text-muted: #94a3b8;  /* Приглушенный серый текст */
-  --primary: #3b82f6;     /* Яркий синий акцент */
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --input-bg: #0f172a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
   --primary-hover: #2563eb;
   --badge-bg: rgba(59, 130, 246, 0.15);
   --badge-text: #60a5fa;
-  --border: #334155;      /* Тонкие рамки */
+  --border: #334155;
 }
 
 * {
@@ -30,21 +30,47 @@ body {
   padding: 0 20px;
 }
 
+/* Шапка */
 .header {
   background: var(--card-bg);
   border-bottom: 1px solid var(--border);
-  padding: 32px 0;
+  padding: 24px 0;
   margin-bottom: 24px;
-  text-align: center;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .header h1 {
-  font-size: 28px;
-  margin-bottom: 8px;
+  font-size: 26px;
+  margin-bottom: 4px;
 }
 
 .header p {
   color: var(--text-muted);
+  font-size: 15px;
+}
+
+.btn-add {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  background: var(--primary-hover);
 }
 
 /* Поиск и фильтр */
@@ -66,15 +92,28 @@ body {
   outline: none;
 }
 
+.controls input {
+  flex: 1;
+  min-width: 240px;
+}
+
+/* Ровная кастомная стрелка для выпадающего списка */
+.controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  min-width: 180px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
 .controls input:focus,
 .controls select:focus,
 .form-group input:focus {
   border-color: var(--primary);
-}
-
-.controls input {
-  flex: 1;
-  min-width: 240px;
 }
 
 /* Сетка карточек */
@@ -134,22 +173,67 @@ body {
   background: var(--primary-hover);
 }
 
-/* Форма */
-.form-section {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 32px;
-  margin-bottom: 48px;
+/* Модальное окно */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
 
-.form-section h2 {
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-window {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 8px;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.close-btn:hover {
+  color: var(--text);
 }
 
 .form-desc {
   color: var(--text-muted);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   font-size: 14px;
 }
 
