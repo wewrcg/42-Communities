@@ -80,6 +80,7 @@ function escapeHtml(text) {
 }
 
 // 4. Отправка формы в Telegram
+// 4. Отправка формы в Telegram
 const form = document.getElementById('addCommunityForm');
 const statusMsg = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
@@ -91,14 +92,19 @@ form.addEventListener('submit', async (e) => {
   const city = document.getElementById('city').value.trim();
   const link = document.getElementById('link').value.trim();
 
-  // Сразу формируем готовый JSON-кусок, чтобы тебе было удобно скопировать его из ТГ!
-  const jsonSnippet = JSON.stringify({ name, city, link }, null, 2);
-  const message = `🔔 <b>Новая заявка на сайт!</b>\n\n<b>Название:</b> ${name}\n<b>Город:</b> ${city}\n<b>Ссылка:</b> ${link}\n\n📋 <b>Готовый кусок для JSON:</b>\n<pre>${jsonSnippet}</pre>`;
+  // Экранируем спецсимволы (<, >, &), чтобы HTML-разметка Telegram не ломалась
+  const safeName = escapeHtml(name);
+  const safeCity = escapeHtml(city);
+  const safeLink = escapeHtml(link);
+  const jsonSnippet = escapeHtml(JSON.stringify({ name, city, link }, null, 2));
+
+  const message = `🔔 <b>Новая заявка на сайт!</b>\n\n<b>Название:</b> ${safeName}\n<b>Город:</b> ${safeCity}\n<b>Ссылка:</b> ${safeLink}\n\n📋 <b>Готовый кусок для JSON:</b>\n<pre>${jsonSnippet}</pre>`;
 
   submitBtn.disabled = true;
+  statusMsg.style.color = '#64748b';
   statusMsg.textContent = 'Отправка...';
 
-    // Собираем правильный адрес api.telegram.org/bot<TOKEN>/sendMessage
+  try {
     const tgDomain = ['https://', 'api.', 'telegram.', 'org/bot'].join('');
     const res = await fetch(tgDomain + BOT_TOKEN + '/sendMessage', {
       method: 'POST',
@@ -117,14 +123,15 @@ form.addEventListener('submit', async (e) => {
       statusMsg.textContent = 'Спасибо! Заявка отправлена на модерацию.';
       form.reset();
     } else {
-      // Покажет точную причину ошибки от самого Telegram прямо под кнопкой!
       throw new Error(data.description || 'Ошибка Telegram API');
     }
   } catch (err) {
     statusMsg.style.color = 'red';
     statusMsg.textContent = 'Ошибка: ' + err.message;
+  } finally {
+    submitBtn.disabled = false;
   }
-
+});
 
 // Запуск
 loadCommunities();
