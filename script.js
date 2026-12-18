@@ -1,5 +1,5 @@
 // === НАСТРОЙКИ GOOGLE ФОРМЫ ===
-const GOOGLE_FORM_URL = 'https://google.com';
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeyBj1jBqBEYe0f6VUB6pIvZIrxC1BmP3U7ivlj73EHiljLOA/viewform?usp=pp_url';
 const ENTRY_NAME = 'entry.816947390';
 const ENTRY_CITY = 'entry.77763773';
 const ENTRY_LINK = 'entry.695738054';
